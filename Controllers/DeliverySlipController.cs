@@ -1106,12 +1106,24 @@ namespace JobRequestTDM.Controllers
                 deliverySlip.CurrentStatusId = DeliverySlip.CurrentStatusId;
 
                 var jobRequest = TdmDBContext.JobRequests.Where(j => j.JobNumber == deliverySlip.JobNumber).ToList().FirstOrDefault();
-                jobRequest.CurrentStatusId = "13";
+
+                var cStatus = string.Empty;
+                if (jobRequest.Urgent == "Y")
+                {
+                    cStatus = "1012";
+                }
+                else
+                {
+                    cStatus = "13";
+                }
+
+
+                jobRequest.CurrentStatusId = cStatus;
 
                 var approval1 = new Models.Approval
                 {
                     UserId = DeliverySlip.IssueDelivery,
-                    StatusId = "13",
+                    StatusId = cStatus,
                     JobNumber = jobRequest.JobNumber,
                     ApproveDate = DateTime.Now.ToString("d/M/yyyy"),
                     Remark = ""
