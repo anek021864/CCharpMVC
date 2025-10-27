@@ -1,0 +1,64 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model JobRequestTDM.Models.LoginModel
+
+<div class="row">
+  
+
+    <!-- Sign In Start -->
+    <form asp-controller="Account" asp-action="Login" class="container-fluid">
+       
+
+
+
+        @Html.HiddenFor(x => x.ReturnUrl)
+        <div class="row h-100 align-items-lg-start justify-content-lg-start" style="min-height: 100vh;">
+            <div class="col-12 col-sm-8 col-md-6 col-lg-5 col-xl-4">
+                <div class="bg-light rounded p-4 p-sm-5 my-4 mx-3">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        @if (!string.IsNullOrEmpty(ViewBag.Message))
+                        {
+                            <span class="text-danger">
+                                @ViewBag.Message
+                            </span>
+                        }
+                        else
+                        {
+
+                        }
+
+                        @{
+                            var t = ViewData["empno"];
+
+                        }
+                        <h3>Sign In</h3>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="txtUserName" asp-for="UserName" placeholder="02XXXX">
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                        <label for="floatingInput">Username</label>
+                    </div>
+                    <div class="form-floating mb-4">
+                        <input type="password" asp-for="Password" class="form-control" id="floatingPassword" placeholder="Password">
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                        <label for="floatingPassword">Password</label>
+                    </div>
+                 @*    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                            <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                        </div>
+                        <a href="">Forgot Password</a>
+                    </div> *@
+                    <button type="submit" class="btn btn-primary py-3 w-100 mb-4">Sign In</button>
+              @*       <p class="text-center mb-0">Don't have an Account? <a href="">Sign Up</a></p> *@
+                </div>
+            </div>
+        </div>
+    </form>
+    <!-- Sign In End -->
+</div>

@@ -1,0 +1,159 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@ViewBag.User
+@* <div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-4"> 
+            <select class="form-select form-select-sm">
+                <option value="2024">Y2024</option>
+                <option value="2025">Y2025</option>
+                <option value="2026">Y2026</option>
+            </select>
+        </div>
+    </div>
+
+</div>
+<!-- Sale & Revenue Start -->
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-sm-6 col-xl-4">
+            <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                <i class="fa fa-bullhorn fa-4x text-primary"></i>
+                <div class="ms-3 ">
+                    <h4 class="mb-2 text-primary">PDE Request</h4>
+                    <h5 class="mb-0"><label>500</label> Items</h5>
+                    <h5 class="mb-0"><label>1,000</label> Set</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-4">
+            <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                <i class="fa fa-check-circle fa-4x text-success"></i>
+                <div class="ms-3">
+                    <h4 class="mb-2 text-success">TDM Confirm</h4>
+                    <h5 class="mb-0"><label> 500</label> Items</h5>
+                    <h5 class="mb-0"><label>1,000</label> Set</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-4">
+            <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                <i class="fa fa-ban fa-4x text-danger"></i>
+                <div class="ms-3">
+                    <h4 class="mb-2 text-danger">Cancel Outside</h4>
+                    <h5 class="mb-0"><label>500</label> Items</h5>
+                    <h5 class="mb-0"><label>1,000</label> Set</h5>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div> *@
+<!-- Sale & Revenue End -->
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-4">
+            <select id="slYear" class="form-select">
+                <option value="2024">Y2024</option>
+                <option value="2025">Y2025</option>
+                <option value="2026">Y2026</option>
+                <option value="2027">Y2027</option>
+                <option value="2028">Y2028</option>
+                <option value="2029">Y2029</option>
+                <option value="2030">Y2030</option>
+            </select>
+        </div>
+    </div>
+</div>
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-sm-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Wait Estimate cost and ability
+                    </h5>
+                    <br />
+                    <h3 class="card-title">
+                      
+                        <span class="badge bg-dark"><label id="lbCountWaitEstimateCost">1,000</label></span> Items
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Wait PDE Confirm
+                    </h5>
+                    <br />
+                    <h3 class="card-title">
+
+                        <span class="badge bg-dark"><label id="lbCountWaitPDEConfirm">1,000</label></span> Items
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Wait TDM issue PO
+                    </h5>
+                    <br />
+                    <h3 class="card-title">
+
+                        <span class="badge bg-dark"> <label id="lbCountWaitPO">1,000</label> </span> Items
+                    </h3>
+                </div>
+            </div>
+        </div>
+         
+        <div class="col-sm-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Item Delivery Finish
+
+                    </h5>
+                    <br />
+                    <h3 class="card-title">
+
+                        <span class="badge bg-dark"><label id="lbCountCloseJob">1,000</label></span> Items
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sales Chart Start -->
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-sm-12 col-xl-6">
+            <div class="bg-light text-center rounded p-4">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h6 class="mb-0">Month Summary</h6>
+                  @*   <a href="">Show All</a> *@
+                </div>
+                <canvas id="month-summary"></canvas>
+            </div>
+        </div>
+        <div class="col-sm-12 col-xl-6">
+            <div class="bg-light text-center rounded p-4">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h6 class="mb-0">Year Summary</h6>
+                  @*   <a href="">Show All</a> *@
+                </div>
+                <canvas id="year-summary"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/index.js"></script>

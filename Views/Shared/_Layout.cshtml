@@ -1,0 +1,318 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - JobRequestTDM</title>
+
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    @* <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> *@
+    @* <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet"> *@
+    <link href="~/css/css2.css" rel="stylesheet" />
+    <!-- Icon Font Stylesheet -->
+    @* <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet"> *@
+    @* <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet"> *@
+    <link href="~/library/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="~/css/bootstrap-icons.css" rel="stylesheet" />
+    <!-- Libraries Stylesheet -->
+    <link href="~/library/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/library/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="~/library/css/style.css" rel="stylesheet" />
+    <link href="~/library/bootstrap-datepicker-1.9.0-dist/css/bootstrap-datepicker.min.css" rel="stylesheet" />
+
+    <!-- Datatables Stylesheet -->
+    <link href="~/library/datatables/datatables.bootstrap5.css" rel="stylesheet" />
+    <link href="~/library/datatables/responsive.bootstrap5.css" rel="stylesheet" />
+
+
+    <!-- Datatables Button Stylesheet -->
+    <link href="~/library/datatables-button/css/datatables.bootstrap5.css" rel="stylesheet" />
+    <link href="~/library/datatables-button/css/buttons.bootstrap5.css" rel="stylesheet" />
+    <link href="~/library/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+    <!-- JavaScript Libraries--------------------------------------------------------------------------------------- -->
+
+    <!-- jQuery JavaScript Libraries -->
+    <script src="~/library/js/jquery-3.7.1.js"></script>
+
+
+    <!-- Bootstrap JavaScript Libraries -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/library/bootstrap-datepicker-1.9.0-dist/js/bootstrap-datepicker.min.js"></script>
+
+    <!-- ChartJS JavaScript Libraries-->
+   
+    <script src="~/library/lib/easing/easing.min.js"></script>
+    <script src="~/library/lib/waypoints/waypoints.min.js"></script>
+    <script src="~/library/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="~/library/lib/tempusdominus/js/moment.min.js"></script>
+    <script src="~/library/lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="~/library/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <script src="~/lib/chart-js/chart.min.js"></script>
+    <script src="~/lib/chart-js/chart.umd.min.js"></script>
+    <script src="~/lib/chart-js/helpers.min.js"></script>
+    <script src="~/lib/chart-js/chartjs-plugin-colorschemes.min.js"></script> 
+    <script src="~/lib/chartjs-plugin-datalabels/chartjs-plugin-datalabels.esm.min.js"></script>
+    <script src="~/lib/chartjs-plugin-datalabels/chartjs-plugin-datalabels.min.js"></script>
+    @* <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js" ></script> *@
+    <!-- Datatables button JavaScript Libraries-->
+    <script src="~/library/datatables/datatables.js"></script>
+    <script src="~/library/datatables/datatables.bootstrap5.js"></script>
+    <script src="~/library/datatables/datatables.responsive.js"></script>
+    <script src="~/library/datatables-button/js/datatables.buttons.js"></script>
+    <script src="~/library/datatables-button/js/buttons.bootstrap5.js"></script>
+    <script src="~/library/datatables-button/js/jszip.min.js"></script>
+    <script src="~/library/datatables-button/js/pdfmake.min.js"></script>
+    <script src="~/library/datatables-button/js/vfs_fonts.js"></script>
+    <script src="~/library/datatables-button/js/buttons.html5.min.js"></script>
+    <script src="~/library/datatables-button/js/buttons.print.min.js"></script>
+    <script src="~/library/datatables-button/js/buttons.colvis.min.js"></script>
+    <!-- Datatables Other JavaScript Libraries-->
+    <script src="~/library/jquery-validation/jquery.validate.min.js"></script>
+    <script src="~/library/jquery-validation/additional-methods.min.js"></script>
+    <script src="~/library/sweetalert2/sweetalert2.all.min.js"></script>
+    <script src="~/js/get-cookie.js"></script>
+
+    <script src="~/lib/html2canvas/html2canvas.js"></script>
+    <script src="~/lib/html2canvas/jspdf.umd.min.js"></script>
+    <script src="~/lib/html2canvas/html2pdf.bundle.min.js"></script>
+
+
+
+
+
+
+
+
+   @*  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> *@
+    <!-- HTML to canvas Libraries-->
+   
+    @* <script src="~/lib/html2pdf.js/html2pdf.bundle.min.js"></script> *@
+    @* <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script> *@
+</head>
+<body>
+    <div class="container-fluid position-relative bg-white d-flex p-0">
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+        <!-- Sidebar Start -->
+        <div class="sidebar pe-8 pb-3">
+            <nav class="navbar bg-light navbar-light">
+                <a asp-controller="Home" asp-action="index" class="navbar-brand mx-4 mb-3">
+                    <h3 class="text-primary"><i class="fa fa-phone-volume me-2"></i>JOB TDM</h3>
+                </a>
+                <div class="d-flex align-items-center ms-4 mb-4">
+
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        var data = new Dictionary<string, object>();
+                        foreach (System.Security.Claims.Claim cl in User.Claims)
+                        {
+                            data.Add(cl.Type, cl.Value);
+                        }
+                        <div class="position-relative">
+                            <img class="rounded-circle" src="~/library/img/1.jpg" alt="" style="width: 40px; height: 40px;">
+                            <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+                        </div>
+                        <div class="ms-3">
+
+                            <h6 class="mb-0">@data["Name"]</h6>
+                            <span> @data["Brand"]</span>
+                        </div>
+                      @*   <h6 class="mb-0"> @data["Name"]</h6>
+                        <span> @data["Brand"]</span> *@
+                    }
+                    else
+                    {
+                        <div class="position-relative">
+                            <img class="rounded-circle" src="~/library/img/2.png" alt="" style="width: 40px; height: 40px;">
+                            <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+                        </div>
+                        <div class="ms-3">
+
+                            <h6 class="mb-0">Gust</h6>
+                            <span>Gust</span>
+                        </div>
+                    }
+                </div>
+                <div class="navbar-nav w-100">
+                    <a id="menuDashboard" hasp-area="" asp-controller="Home" asp-action="Index" class="nav-item nav-link"><i class="fa fa-chart-line me-2"></i>Dashboard</a>
+                    <div class="nav-item dropdown">
+                        <a id="menuTopNormalCase" href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-clock me-2"></i>Estimate Cost <span class="badge rounded-pill bg-primary" id="countAllNormalCase">0</span></a>
+                        <div id="divNormal" class="dropdown-menu bg-transparent border-0">
+                            <a id="menuEstimateCost" hasp-area="" asp-controller="NormalCase" asp-action="EstimateCost" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;1. Estimate  <span class="badge rounded-pill bg-primary" id="countEstimate">0</span></a>
+                            <a id="menuJ3UpCheck" hasp-area="" asp-controller="NormalCase" asp-action="J3UpCheckJob" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;2. Check (J3Up)  <span class="badge rounded-pill bg-primary " id="countJ3UpCheckJob">0</span></a>
+                            <a id="menuMgrCheck" hasp-area="" asp-controller="NormalCase" asp-action="MgrCheckJob" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;3. Approve (Mgr)  <span class="badge rounded-pill bg-primary " id="countMgrCheckJob">0</span></a>
+                            <a id="menuGMApprove" hasp-area="" asp-controller="NormalCase" asp-action="GMApproveJob" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;4. Approve (GM)  <span class="badge rounded-pill bg-primary " id="countGMApproveJob">0</span></a>
+                            <a id="menuFMApprove" hasp-area="" asp-controller="Approve" asp-action="FMApprove" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;5. Approve (FM)  <span class="badge rounded-pill bg-primary" id="countFMApprove">0</span></a>
+                            <a id="menuPresidentApprove" hasp-area="" asp-controller="Approve" asp-action="PresidentApprove" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;6. Approve (President)  <span class="badge rounded-pill bg-primary" id="countPresidentApprove">0</span></a>
+                        </div>
+                    </div>
+                 @*    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-stopwatch me-2"></i>Urgent Case <span class="badge bg-info">10</span></a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                         
+                            <a href="element.html" class="dropdown-item">
+                                &nbsp;&nbsp;&nbsp;&nbsp;1. Approve (GM)  <span class="badge bg-info">4</span>
+                            </a>
+                        </div>
+                    </div> *@
+                    <a id="menuPdeConfirm" hasp-area="" asp-controller="NormalCase" asp-action="PdeConfirm" class="nav-item nav-link"><i class="fa fa-hourglass-start me-2"></i>PDE Confirm <span class="badge badge rounded-pill bg-primary" id="countPdeConfirm">0</span></a>
+                    
+                  @*   <div class="nav-item dropdown">
+                        <a id="menuTopCeoApprove" href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-clipboard-check me-2"></i>Accept Job <span class="badge badge rounded-pill bg-primary" id="countAllCeoApprove">0</span></a>
+                        <div id="divNormal" class="dropdown-menu bg-transparent border-0">
+                            <a id="menuFMApprove" hasp-area="" asp-controller="Approve" asp-action="FMApprove" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;1. Approve (FM)  <span class="badge rounded-pill bg-primary" id="countFMApprove">0</span></a>
+                            <a id="menuPresidentApprove" hasp-area="" asp-controller="Approve" asp-action="PresidentApprove" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;2. Approve (President)  <span class="badge rounded-pill bg-primary" id="countPresidentApprove">0</span></a>
+                        </div>
+                    </div> *@
+
+
+                    <a id="menuPORunning" hasp-area="" asp-controller="PORunning" asp-action="IssuePO" class="nav-item nav-link"><i class="fa fa-list-ol me-2"></i>PO Running <span class="badge badge rounded-pill bg-primary" id="countPORunning">10</span></a>
+                
+                    <div class="nav-item dropdown">
+                        <a id="menuTopDeliverySlip" href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-paste me-2"></i>Delivery Slip <span class="badge badge rounded-pill bg-primary" id="countAllDeliverySlip">0</span></a>
+                        <div id="divDeliverySlip" class="dropdown-menu bg-transparent border-0">
+                            <a id="menuIssueDeli" hasp-area="" asp-controller="DeliverySlip" asp-action="Issue" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;1. Issue  <span class="badge rounded-pill bg-primary" id="countIssueDeli">0</span></a>
+                            <a id="menuCheckDeli" hasp-area="" asp-controller="DeliverySlip" asp-action="Check" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;2. Check (J3Up)  <span class="badge rounded-pill bg-primary" id="countCheckDeli">0</span></a>
+                            <a id="menuMgrReCheckDeli" hasp-area="" asp-controller="DeliverySlip" asp-action="MgrReCheck" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;3. Check (Mgr)  <span class="badge rounded-pill bg-primary" id="countMgrReCheckDeli">0</span></a>
+                            <a id="menuGMReCheckDeli" hasp-area="" asp-controller="DeliverySlip" asp-action="GMReCheck" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;4. Approve (GM)  <span class="badge rounded-pill bg-primary" id="countGMReCheckDeli">0</span></a>
+                            <a id="menuFMReCheckDeli" hasp-area="" asp-controller="DeliverySlip" asp-action="FMReCheck" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;5. Approve (FM)  <span class="badge rounded-pill bg-primary" id="countFMReCheckDeli">0</span></a>
+                            <a id="menuPresidentReCheckDeli" hasp-area="" asp-controller="DeliverySlip" asp-action="PresidentReCheck" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;6. Approve (President)  <span class="badge rounded-pill bg-primary" id="countPresidentReCheckDeli">0</span></a>
+                            <a id="menuTdmSendJig" hasp-area="" asp-controller="DeliverySlip" asp-action="TdmSendJig" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;7. TDM Send Jig <span class="badge rounded-pill bg-primary" id="countSendJig">0</span></a>
+                            <a id="menuInsNg" hasp-area="" asp-controller="DeliverySlip" asp-action="InspectionNG" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;8. Ins NG  <span class="badge rounded-pill bg-primary" id="countInsNg">0</span></a>
+                            <a id="menuClose1Deli" hasp-area="" asp-controller="DeliverySlip" asp-action="CloseJob1" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;9. Close Job (Planner)  <span class="badge rounded-pill bg-primary" id="countClose1Deli">0</span></a>
+                            <a id="menuClose2Deli" hasp-area="" asp-controller="DeliverySlip" asp-action="CloseJob2" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;10. Close Job (Cost)  <span class="badge rounded-pill bg-primary" id="countClose2Deli">0</span></a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item dropdown">
+                        <a id="menuTopIntraCompany" href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-file-invoice me-2"></i>Intra <span class="badge badge rounded-pill bg-primary" id="countAllIntraCompany">0</span></a>
+                        <div id="divIntraCompany" class="dropdown-menu bg-transparent border-0">
+                            <a id="menuAcceptIntraCompany" hasp-area="" asp-controller="IntraCompany" asp-action="Accept" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;1. Accept  <span class="badge badge rounded-pill bg-primary" id="countAcceptIntraCompany">0</span></a>
+                        </div>
+                    </div>
+                 @*    <div class="nav-item dropdown">
+                        <a id="menuTopChangeDue" href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-random me-2"></i>Change Due <span class="badge badge rounded-pill bg-primary" id="countAllIntraCompany">0</span></a>
+                        <div id="divChangeDue" class="dropdown-menu bg-transparent border-0">
+                            <a id="menuPdeReuestChangeRequest" hasp-area="" asp-controller="ChangeDue" asp-action="Request" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;1.Request </a>
+                            <a id="menuPdeReuestChangeCheck1" hasp-area="" asp-controller="ChangeDue" asp-action="RequesterCheck" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;2.Requester Check  <span class="badge badge rounded-pill bg-primary" id="countAcceptIntraCompany">0</span></a>
+                            <a id="menuPdeReuestChangeApprove1" hasp-area="" asp-controller="ChangeDue" asp-action="RequesterApprove" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;3.Requester Approve  <span class="badge badge rounded-pill bg-primary" id="countAcceptIntraCompany">10</span></a>
+                            <a id="menuPdeReuestChangeCheck2" hasp-area="" asp-controller="ChangeDue" asp-action="Accept" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;4.Approver Check <span class="badge badge rounded-pill bg-primary" id="countAcceptIntraCompany">0</span></a>
+                            <a id="menuPdeReuestChangeApprove2" hasp-area="" asp-controller="ChangeDue" asp-action="Accept" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;5.Approver Approve   <span class="badge badge rounded-pill bg-primary" id="countAcceptIntraCompany">0</span></a>
+                            <a id="menuPdeReuestChangeDue" hasp-area="" asp-controller="ChangeDue" asp-action="Accept" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;6.Over all   <span class="badge badge rounded-pill bg-primary" id="countAcceptIntraCompany">0</span></a>
+                        </div>
+                    </div> *@
+                    <a id="menuOverAll" hasp-area="" asp-controller="OverAll" asp-action="JobRequest" class="nav-item nav-link"><i class="fa fa-search me-2"></i>Over All </a>
+                    <div class="nav-item dropdown">
+                        <a id="menuTopAdmin" href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-user-lock me-2"></i>Administrator</a>
+                        <div id="divAdmin" class="dropdown-menu bg-transparent border-0">
+                            <a id="menuAdminMember" hasp-area="" asp-controller="Administrator" asp-action="Member" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;1. Member  <span class="badge bg-info">3</span></a>
+                            <a id="menuAdminJobTdm" hasp-area="" asp-controller="Administrator" asp-action="JobTDM" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;2. Job TDM  <span class="badge bg-info">2</span></a>
+                            <a id="menuAdminSlip" hasp-area="" asp-controller="Administrator" asp-action="DeliverySlip" class="dropdown-item">&nbsp;&nbsp;&nbsp;&nbsp;3. Delivery Silp  <span class="badge bg-info">2</span></a>
+                         
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <!-- Sidebar End -->
+        <!-- Content Start -->
+        <div class="content">
+            <div class="container-fluid pt-4 px-4">
+                <!-- Navbar Start -->
+                <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+                    <a href="index.html" class="navbar-brand d-flex d-lg-none me-4">
+                        <h2 class="text-primary mb-0"><i class="fa fa-hashtag"></i></h2>
+                    </a>
+                    <a href="#" class="sidebar-toggler flex-shrink-0">
+                        <i class="fa fa-bars"></i>
+                    </a>
+                   @*  <form class="d-none d-md-flex ms-4">
+                        <input class="form-control border-0" type="search" placeholder="Search">
+                    </form> *@
+                    <label class="fw-bold fs-4">  &nbsp;&nbsp; JIG TOOL AND EQUIPMENT REQUEST FORM TO TDM DIV.</label>
+                    <div class="navbar-nav align-items-center ms-auto">
+                    
+                        <div class="nav-item dropdown">
+
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                var data = new Dictionary<string, object>();
+                                foreach (System.Security.Claims.Claim cl in User.Claims)
+                                {
+                                    data.Add(cl.Type, cl.Value);
+                                }
+                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                                    <img class="rounded-circle me-lg-2" src="~/library/img/1.jpg" alt="" style="width: 40px; height: 40px;">
+                                    <span class="d-none d-lg-inline-flex">@data["Name"]</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                                    <a href="#" class="dropdown-item">My Profile</a>
+                                    <a href="#" class="dropdown-item">Settings</a>
+                                    <a asp-controller="Account" asp-action="Logout" class="dropdown-item">Log Out</a>
+                                </div>
+                            }
+                            else
+                            {
+                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                                    <img class="rounded-circle me-lg-2" src="~/library/img/2.png" alt="" style="width: 40px; height: 40px;">
+                                    <span class="d-none d-lg-inline-flex">John Doe</span>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0"> 
+                                    <a asp-controller="Account" asp-action="Logout" class="dropdown-item">Log Out</a>
+                                </div>
+                            }
+
+                         
+                        </div>
+                    </div>
+                </nav>
+                <!-- Navbar End -->
+                @RenderBody()
+            </div>
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light rounded-top p-4">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 text-center text-sm-start">
+                            &copy; <a href="#">TDM Job Request</a>, All Right Reserved.
+                        </div>
+                        <div class="col-12 col-sm-6 text-center text-sm-end">
+                            <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                            Designed By <a href="http://pde-db-test:24/">PDE-RA</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Content End -->
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+    </div>
+
+
+    @*  <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    *@
+
+    <!-- Template Javascript -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/library/js/main.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

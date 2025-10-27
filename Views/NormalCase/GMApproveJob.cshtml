@@ -1,0 +1,711 @@
+﻿<div class="row mt-4">
+    <div class="col-md-12">
+        <table id="tbJobRequest" class="table table-bordered table-striped nowrap fs-6">
+
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th style="width:5%">Model</th>
+                    <th>Name</th>
+                    <th>Part No.</th>
+                    <th>Q'ty</th>
+                    <th>Unit</th>
+                    <th>Unit Price</th>
+                    <th>Amount</th>
+                    <th>3D Model</th>
+                    <th>Due date</th>
+                </tr>
+            </thead>
+
+
+
+        </table>
+    </div>
+
+</div>
+
+
+
+
+
+<div id="modalDetailJob" class="modal fade" method="post" data-bs-focus="false">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="myLargeModalLabel">Job Request TDM !</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <input type="hidden" id="hiddenOrderId" />
+            </div>
+            <div class="modal-body">
+                <div class="row" style="width:100%;margin-left:1px;">
+
+
+
+                    <div class="row m-1 p-2" style="border:solid;border-width:3px">
+                        <div class="col-md-12 text-center">
+                            <div class="form-group-sm row mb-0">
+                                <label class="col-sm-12 col fw-bold fs-4" style="color:black">JIG TOOL AND EQUIPMENT REQUEST FORM TO TDM DIV.</label>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-md-4"></div>
+                                <div class="col-md-4" id="divUrgent">
+                                    <label style="color:#ff0000;" class="col fw-bold fs-2">URGENT</label>
+                                    <input type="hidden" id="hiddentUrgent" />
+                                    <textarea id="txtUrgentReason" readonly class="form-control" style="display:none"></textarea>
+                                </div>
+                                <div class="col-md-4"></div>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group-sm row mb-0">
+                                <label class="col-sm-12 col-form-label fw-bold">1) Those who would like the job request must fill in the blanks inside of thick line  ผู้ยื่นขอให้ทำการผลิตงานกรุณาเขียนเนื้อหาในกรอบสีดำเข้ม</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label><ins>Job request detail</ins></label>
+
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <div class="form-group">
+                                    <label class="fw-bold">Job request number :</label>
+
+                                    <label id="lbJobNumber" class="form-label">N560/240906-2921</label>
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <label class="fw-bold">Type ประเภทของงาน :</label>
+                                <label id="lbJobType" class="form-label">1235555</label>
+                            </div>
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <label class="fw-bold">Classify จำแนกประเภท :</label>
+                                <label id="lbJobClassify" class="form-label">1235555</label>
+                            </div>
+                            @* <div class="col-md-3">
+                            <label class="fw-bold">Cost chargt to ค่าใช้จ่าย :</label>
+                            <label id="lbJobCostChargt" class="form-label">1235555</label>
+                            </div> *@
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <label class="fw-bold">WC request :</label>
+                                <label id="lbJobWCRequest" class="form-label">N560</label>
+                            </div>
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <label class="fw-bold">Account code :</label>
+                                <label id="lbJobAccountCode" class="form-label">2170</label>
+                            </div>
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <label class="fw-bold">Subledger :</label>
+                                <label id="lbJobSubledger" class="form-label">001000</label>
+                            </div>
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <label class="fw-bold">Budgetcode :</label>
+                                <label id="lbJobBudgetcode" class="form-label">24AB09004</label>
+                            </div>
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <label class="fw-bold">Charge WC :</label>
+                                <label id="lbJobChageWC" class="form-label">5100</label>
+                            </div>
+                            @*  <div class="col-md-3">
+                            <label class="fw-bold">Charge WC :</label>
+                            <label  class="form-label">1235555</label>
+                            </div> *@
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label><ins>Delivery place สถานที่ส่งมอบ</ins></label>
+
+                                </div>
+                            </div>
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <label class="fw-bold">Place :</label>
+                                <label id="lbJobPlace" class="form-label">RA Factory phase 2</label>
+                            </div>
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <label class="fw-bold">Contact pers :</label>
+                                <label id="lbJobContactPers" class="form-label">Anek</label>
+                            </div>
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <label class="fw-bold">Tel :</label>
+                                <label id="lbJobTel" class="form-label">1332</label>
+                            </div>
+                            <div class="col-xxl-3 col-md-4 col-sm-12">
+                                <label class="fw-bold">Purpose :</label>
+                                <label id="lbJobPurpose" class="form-label">เพื่อทำการทดสอบระบบ การสั่งซื้อ TDM online</label>
+                            </div>
+                        </div>
+
+                        <div class="row mb-1">
+                            <div class="col-md-12" style="overflow-x:auto">
+
+                                <table id="tbPartList" class="table table-bordered table-responsive" style="font-size: 12px">
+
+                                    <thead>
+                                        <tr>
+                                            <th style="width:5%">No.</th>
+                                            <th style="width:10%">Model</th>
+                                            <th style="width:20%">Name</th>
+                                            <th style="width:20%">Part No.</th>
+                                            <th>Q'ty</th>
+                                            <th>Unit</th>
+                                            <th>Unit Price</th>
+                                            <th>Amount</th>
+                                            <th>3D Model</th>
+                                            <th>Due date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <label id="lbNo">1</label>
+                                            </td>
+                                            <td>
+                                                <label id="lbModel">F23</label>
+                                            </td>
+                                            <td>
+                                                <label id="lbPartName">FFC FOLDING AUTO JIG</label>
+                                            </td>
+                                            <td>
+                                                <label id="lbPartNo">BZ99-FFC-FLOD-1TR</label>
+                                            </td>
+                                            <td>
+                                                <label id="lbQty">2</label>
+                                            </td>
+                                            <td>
+                                                <label id="lbUnit">PCS</label>
+                                            </td>
+                                            <td>
+                                                <label id="lbUnitPrice">19510</label>
+                                            </td>
+                                            <td>
+                                                <label id="lbAmount">39020</label>
+                                            </td>
+                                            <td>
+                                                <label id="lb3DModel">Sup</label>
+                                            </td>
+                                            <td>
+                                                <label id="lbDueDate">05/05/2023</label>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+
+
+                                </table>
+
+
+
+                            </div>
+                        </div>
+                        <div class="row mb-1">
+
+                            <div class="col-md-7">
+                                <div class="col-md-12">
+                                    <label class="fw-bold">Memo/Attached document :</label>
+                                    <label id="lbJobMemo" class="form-label"></label>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label class="fw-bold">ประเภทสินค้า :</label>
+                                    <label id="lbJobProductCategory" class="form-label">Part</label>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="fw-bold">รายละเอียดสินต้า :</label>
+                                    <label id="lbJobProductDetail" class="form-label">ชิ้นส่วนงานโลหะสำหรับรองรับการประกอบงาน</label>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="fw-bold">หน้าที่ของสินค้า :</label>
+                                    <label id="lbJobProductRole" class="form-label">ชิ้นส่วนนำมาประกอบ แก้ไข รองรับการประกอบงาน</label>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="fw-bold">ขั้นตอนการใช้งาน :</label>
+                                    <label id="lbJobProductStepWork" class="form-label">นำชิ้นส่วนเปลี่ยนประกอบ แก้ไขเครื่องมือและนำไปใช้งาน</label>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <table class="table table-sm table-bordered table-responsive-sm text-center" style="font-size:14px">
+                                    <tr>
+                                        <th style="width:25%">Prepare</th>
+                                        <th style="width:25%">Check</th>
+                                        <th style="width:25%">Approve</th>
+                                        <th style="width:25%">Approve2</th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label id="lbPrepare">Kanokwan<br />11-Sep-2024</label>
+                                        </td>
+                                        <td> <label id="lbCheck">Anek<br />12-Sep-2024</label></td>
+                                        <td> <label id="lbApprove1">Mana<br />13-Sep-2024</label></td>
+                                        <td> <label id="lbApprove2">Abe<br />13-Sep-2024</label></td>
+                                    </tr>
+
+                                </table>
+                            </div>
+                            <div class="col-md-4">
+                                <table>
+                                    <tr>
+                                        <td> <label class="fw-bold">Drawing :</label></td>
+                                        <td> &nbsp;<button type="button" id="btnDownloadDrawing" class="btn btn-outline-secondary btn-sm"> <i class="fa fa-file-download"> Download</i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td> <label class="fw-bold">Inspection Standard :</label></td>
+                                        <td> &nbsp;<button type="button" id="btnDownloadInspection" class="btn btn-outline-secondary btn-sm"> <i class="fa fa-file-download"> Download</i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td> <label class="fw-bold">Estimat Cost :</label></td>
+                                        <td> &nbsp;<button type="button" id="btnDownloadEstimate" class="btn btn-outline-secondary btn-sm"> <i class="fa fa-file-download"> Download</i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td> <label class="fw-bold">More Attach :</label></td>
+                                        <td> &nbsp;<button type="button" id="btnDownloadMoreAttach" class="btn btn-outline-secondary btn-sm"> <i class="fa fa-file-download"> Download</i></button></td>
+                                    </tr>
+                                </table>
+
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row m-1 p-2" style="border:solid;border-width:1px">
+                        <div class="row mb-1">
+
+                            <div class="col-md-12">
+                                <div class="form-group-sm row mb-0">
+                                    <label class="col-sm-12 col-form-label fw-bold">2)  Ability and Capacity Evaluation</label>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-12" style="overflow-x:auto">
+                                <table id="tbJudement" class="table table-bordered  responsive nowrap" style="font-size: 14px">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="3">2.1 ) TDM ability judement</th>
+                                            <th colspan="3">2.2 ) Capacity Evaluation IN-HOUSE : OUT SIDE </th>
+                                        </tr>
+
+                                        <tr>
+                                            <th style="width: 5%">No.</th>
+                                            <th style="width: 10%">Yes/No</th>
+                                            <th>Remark</th>
+                                            <th style="width: 20%">Delivery Date</th>
+                                            <th style="width: 15%">Due on/over</th>
+                                            <th>Remark</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <label>1</label>
+                                            </td>
+                                            <td>
+                                                <div class="input-group input-group-sm mb-3">
+                                                    @*   <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="justment" id="radJustYes"
+                                                    value="0">
+                                                    <label class="form-check-label" for="inlineRadio1">Yes</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="justment" id="radJustNo"
+                                                    value="1">
+                                                    <label class="form-check-label" for="inlineRadio2">No</label>
+                                                    </div> *@
+                                                    <label id="lbJustment"></label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group input-group-sm mb-3">
+                                                    <textarea id="txtRemark1" name="txtRemark1" class="form-control form-control-sm" rows="1" readonly></textarea>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group input-group-sm mb-3" id="reservationdate" data-target-input="nearest">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                    <input id="txtDelDate" name="txtDelDate" type="text" class="form-control datetimepicker-input" data-target="#reservationdate" data-toggle="datetimepicker" readonly>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group input-group-sm mb-3">
+
+                                                    @*  <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="due" id="radDueOn"
+                                                    value="0">
+                                                    <label class="form-check-label" for="inlineRadio1">Due On</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="due" id="radDueOver"
+                                                    value="1">
+                                                    <label class="form-check-label" for="inlineRadio2">Due Over</label>
+                                                    </div> *@
+
+                                                    <label id="lbDue"></label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group input-group-sm mb-3">
+                                                    <textarea id="txtRemark2" name="txtRemark2" class="form-control form-control-sm" rows="1" readonly></textarea>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row m-1 p-2" style="border:solid;border-width:1px">
+
+                        <div class="row mb-1">
+
+                            <div class="col-md-12">
+                                <div class="form-group-sm row mb-0">
+                                    <label class="col-sm-12 col-form-label fw-bold">3) Cost Evalution : Variable Cost + Process Cost ประเมินต้นทุนการผลิต</label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <table class="table table-sm table-bordered table-responsive-sm text-center" style="font-size:14px">
+                                    <tr>
+                                        <th colspan="2"> TDM Dept.</th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width:25%">Prepare</th>
+                                        <th style="width:25%">Mgr. Check</th>
+
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label id="lbP3Prepare">Kanokwan<br />11-Sep-2024</label>
+                                        </td>
+                                        <td>
+                                            <label id="lbP3Check">Kanokwan<br />11-Sep-2024</label>
+                                        </td>
+
+                                    </tr>
+
+                                </table>
+
+                            </div>
+
+                            <div class="col-md-9" style="overflow-x:auto">
+                                <table id="tbCostEvalution" class="table table-bordered" style="font-size: 14px">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="7">3.1) TDM Estimate Cost for in-house CHT </th>
+                                        </tr>
+
+                                        <tr>
+                                            <th width="15%">Target cost</th>
+                                            <th width="15%">Variable cost</th>
+                                            <th width="15%">Process cost</th>
+                                            <th>Total cost</th>
+                                            <th>VS Target</th>
+                                            <th>Ratio</th>
+                                            <th width="15%">Result</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="input-group input-group-sm mb-3">
+                                                    <input id="txtTargetCost" name="txtTargetCost" type="text" class="form-control form-control-sm" readonly />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group input-group-sm mb-3">
+                                                    <input id="txtVariableCost" name="txtVariableCost" onkeyup="calculate();" type="text" class="form-control form-control-sm" readonly />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group input-group-sm mb-3">
+                                                    <input id="txtProcessCost" name="txtProcessCost" onkeyup="calculate();" type="text" class="form-control form-control-sm" readonly />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <input id="txtTotalCost" name="txtTotalCost" type="text" class="form-control form-control-sm" readonly />
+                                                @* <label id="lbTotalCost">53,600</label> *@
+                                            </td>
+                                            <td>
+                                                <input id="txtVsTarget" name="txtVsTarget" type="text" class="form-control form-control-sm" readonly />
+                                                @* <label id="lbVsTarget">14,580</label> *@
+                                            </td>
+                                            <td>
+                                                <input id="txtRatio" name="txtRatio" type="text" class="form-control form-control-sm" readonly />
+                                                @* <label id="lbRatio">137 %</label> *@
+                                            </td>
+                                            <td>
+                                                <div class="input-group input-group-sm mb-3">
+                                                    @* <select id="selResult" name="selResult" class="form-select form-select-sm">
+                                                    <option value="">-- Please select --</option>
+                                                    <option value="1">On Target</option>
+                                                    <option value="0">Over Target</option>
+                                                    </select> *@
+                                                    <label id="lbResult"></label>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+
+
+
+                            </div>
+
+
+
+
+                        </div>
+
+
+                    </div>
+
+                    <div class="row m-1 p-2" style="border:solid;border-width:1px">
+
+                        <div class="row mb-1">
+                            <div class="col-md-2">
+                                <span class="fw-bold"> 4) Approve by GM</span>
+                                <table class="table table-sm table-bordered table-responsive-sm text-center" style="font-size:14px">
+
+                                    <tr>
+                                        <th style="width:25%">GM TDM</th>
+
+
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div id="divApproveNormal">
+
+                                                <button id="btnConfirm" type="button" class="btn btn-outline-primary" style="width:100%"> <i class="fa fa-check-circle"></i> Confirm</button>
+
+                                            </div>
+
+                                        </td>
+
+
+                                    </tr>
+
+                                </table>
+                            </div>
+                            <div class="col-md-3">
+                                <span class="fw-bold">
+                                    5) Requester accept
+                                </span>
+                                <table class="table table-sm table-bordered table-responsive-sm text-center" style="font-size:14px;">
+
+                                    <tr>
+                                        <th style="width: 50%">J3 Up</th>
+                                        <th style="width: 50%">Manager</th>
+
+
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label id="lbP5J3Up">Kanokwan<br />11-Sep-2024</label>
+                                        </td>
+                                        <td>
+                                            <label id="lbP5Mrg">Kanokwan<br />11-Sep-2024</label>
+                                        </td>
+
+                                    </tr>
+
+                                </table>
+
+
+
+
+                            </div>
+                            <div class="col-md-3">
+                                <span class="fw-bold" style="color:white">
+                                    .
+                                </span>
+                                <textarea rows="3" id="txtResonAccept" placeholder="Reason" class="form-control mb-3"> </textarea>
+                            </div>
+                            <div class="col-md-4">
+                                <span class="fw-bold" style="color:white">
+                                    .
+                                </span>
+                                <table class="table table-sm table-bordered table-responsive-sm text-center" style="font-size:14px">
+
+                                    <tr>
+                                        <th style="width: 33.3%">GM</th>
+                                        <th style="width:33.3%">FM < 250 K</th>
+                                        <th style="width:33.3%">President 250 K Up</th>
+
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label id="lbP5GM">-<br />-</label>
+                                        </td>
+                                        <td>
+                                            <label id="lbP5FM">-<br />-</label>
+                                        </td>
+                                        <td>
+                                            <label id="lbP5VIP">-<br />-</label>
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </div>
+
+
+                        </div>
+
+                        <div class="row mb-1">
+                            <div class="col-md-9" style="border: 1px dotted ;padding: 10px;border-color:#ff0000">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <span class="fw-bold" style="color:#ff0000">
+                                            6) Urgent case
+                                        </span>
+                                        <textarea rows="3" id="txtResonAcceptUrgent" class="form-control"> </textarea>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <span class="fw-bold" style="color:white">
+                                            .
+                                        </span>
+                                        <table class="table table-sm table-bordered table-responsive-sm text-center" style="font-size:14px">
+
+                                            <tr>
+                                                <th style="width: 33.3%">GM</th>
+                                                <th style="width:33.3%">FM < 250 K</th>
+                                                  <th style="width:33.3%">President 250 K Up</th>
+
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <label id="lbGMPdeApproveUrgent">-<br />-</label>
+                                                </td>
+                                                <td>
+                                                    <label id="lbFMApproveUrgent">-<br />-</label>
+                                                </td>
+                                                 <td>
+                                                <label id="lbVIPApproveUrgent">-<br />-</label>
+                                                </td>
+                                            </tr>
+
+                                        </table>
+                                       @*  <table class="table table-sm table-bordered table-responsive-sm text-center" style="font-size: 12px" id="tb2">
+                                            <tr>
+                                                <th colspan="6">Evidence that request set approval from FM up by phone.</th>
+                                            </tr>
+                                            <tr>
+                                                <td style="width: 9%">Phone from</td>
+                                                <td style="width: 20%"><input id="txtPhoneForm" type="text" class="form-control form-control-sm" /></td>
+                                                <td style="width: 9%">To</td>
+                                                <td style="width: 20%"><input id="txtPhoneTo" type="text" class="form-control form-control-sm" /></td>
+                                                <td style="width: 9%">Date Time</td>
+                                                <td style="width: 20%;position:relative"><div><input id="txtPhoneDate" type="text" class="form-control form-control-sm" /></div></td>
+                                            </tr>
+
+                                        </table> *@
+                                    </div>
+                                    <div class="col-md-3">
+                                        <span class="fw-bold" style="color:white">
+                                            .
+                                        </span>
+                                        <table class="table table-sm table-bordered table-responsive-sm text-center" style="font-size:14px;width:50%">
+                                            <tr>
+                                                <th style="width: 50%">GM TDM</th>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div id="divApproveUrgent">
+
+                                                        <button id="btnConfirmUrgent" type="button" class="btn btn-outline-primary" style="width:100%"> <i class="fa fa-check-circle"></i> Confirm</button>
+
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                        </table>
+                                        <table class="table table-sm table-bordered table-responsive-sm text-center" style="font-size:14px;">
+
+                                            <tr>
+                                                <th style="width: 50%">Manager</th>
+                                                <th style="width: 50%">J3 Up</th>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <label id="lbMgrTdmApproveUrgent">-<br />-</label>
+                                                </td>
+                                                <td>
+                                                    <label id="lbJ3UpTdmApproveUrgent">-<br />-</label>
+                                                </td>
+
+                                            </tr>
+
+                                        </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-3">
+                                <span class="fw-bold">
+                                    7) PO Process TDM Job Order
+                                </span>
+                                <div class="col-md-12">
+                                    <table class="table table-sm table-bordered table-responsive-sm text-center">
+
+                                        <tr>
+                                            <th style="width:70%">Order No.</th>
+                                            <th style="width:30%">PO By</th>
+
+
+                                        </tr>
+
+                                        <tr>
+                                            <td>
+                                                <div class="input-group input-group-sm mb-3">
+                                                    <input type="text" id="txtPO" name="txtPO" class="form-control form-control-sm" readonly />
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <label id="lbP6PO">-<br />-</label>
+                                            </td>
+
+
+                                        </tr>
+
+                                    </table>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row m-1 p-2" style="overflow-x:auto">
+
+                        <label class="col-sm-12 col-form-label">Approval story</label>
+                        <div class="col-md-12">
+                            <table id="tbApproval" style="font-size: 12px" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th style="width:3%">#</th>
+                                        <th>Name</th>
+                                        <th>WC</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Remark</th>
+                                    </tr>
+                                </thead>
+
+                            </table>
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/js/normal-case/gm-approve-job.js"></script>

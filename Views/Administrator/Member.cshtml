@@ -1,0 +1,358 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <button class="btn btn-outline-success" style="width:100%" id="btnCreateMember"><i class="fa fa-plus-circle"></i> Add member</button>
+    </div>
+    <div class="col-md-12">
+        <table id="tbMember" class="table table-bordered table-striped nowrap" style="font-size:14px">
+
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>EmpNo</th>
+                    <th>Gender</th>
+                    <th>FirtName</th>
+                    <th>LastName</th>
+                    <th>Brand</th>
+                    <th>Dept</th>
+                    <th></th>
+                    
+                </tr>
+            </thead>
+
+
+
+        </table>
+
+
+
+    </div>
+
+</div>
+<form id="modalEditMember" class="modal fade" method="post">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="myLargeModalLabel"><i class="fa fa-edit"></i> Edit member !</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-lg-6 col-md-12 col-sm-12 ">
+
+                        <div class="input-group mb-3">
+
+                            <label class="fw-bold">Employee No :</label>
+
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input id="txtEmpNo" name="txtEmpNo" type="text" class="form-control" readonly />
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12 col-sm-12 ">
+
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Gender :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-venus-mars"></i></span>
+                                <select class="form-select" id="selGebder" name="selGebder">
+                             
+                                    <option value="M">Male</option>
+                                    <option value="F">Female</option>
+                                </select>
+
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-5 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">First name :</label>
+
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-signature"></i></span>
+
+                                <input id="txtFirstName" name="txtFirstName" type="text" class="form-control">
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                    <div class="col-lg-7 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Last name :</label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text"><i class="fas fa-signature"></i></span>
+
+                                <input id="txtLastName" name="txtLastName" type="text" class="form-control">
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    @* <div class="col-lg-5 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Telephone number :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                <input id="txtTel" name="txtTel" type="text" class="form-control">
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div> *@
+                    <div class="col-lg-7 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">E-mail :</label>
+                            <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input id="txtEmail" name="txtEmail" type="text" class="form-control">
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Division :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-home"></i></span>
+                                <select class="form-select" id="selDiv" name="selDiv">
+                                </select>
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Department :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-home"></i></span>
+                                <select class="form-select" id="selDept" name="selDept">
+                                </select>
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Work center :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-home"></i></span>
+                                <select class="form-select" id="selWc" name="selWc">
+                                </select>
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                  
+                   
+                  
+
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Brand :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-tape"></i></span>
+                                <select class="form-select" id="selBrand" name="selBrand">
+                                 @*    <option value="0">--- Please select---</option> *@
+                                    <option value="J1">J1</option>
+                                    <option value="J2">J2</option>
+                                    <option value="J3">J3</option>
+                                    <option value="J4">J4</option>
+                                    <option value="M1">M1</option>
+                                    <option value="M2">M2</option>
+                                    <option value="GM">GM</option>
+                                    <option value="FM">FM</option>
+                                    <option value="PRESIDENT">PRESIDENT</option>
+                                    <option value="ADMIN">ADMIN</option>
+                                </select>
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                </div>
+           
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button id="btnEdit" type="button" class="btn btn-primary" style="width:200px"><i class="fa fa-pencil-alt"></i> Save</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form id="modalAddMember" class="modal fade" method="post">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="myLargeModalLabel"><i class="fa fa-plus-circle"></i> Add member !</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-lg-6 col-md-12 col-sm-12 ">
+
+                        <div class="input-group mb-3">
+
+                            <label class="fw-bold">Employee No :</label>
+
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input id="txtEmpNoA" name="txtEmpNoA" type="number" class="form-control" />
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12 col-sm-12 ">
+
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Gender :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-venus-mars"></i></span>
+                                <select class="form-select" id="selGebderA" name="selGebderA">
+                                    <option value="">--- Please select ---</option>
+                                    <option value="M">Male</option>
+                                    <option value="F">Female</option>
+                                </select>
+
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-5 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">First name :</label>
+
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-signature"></i></span>
+
+                                <input id="txtFirstNameA" name="txtFirstNameA" type="text" class="form-control">
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                    <div class="col-lg-7 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Last name :</label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text"><i class="fas fa-signature"></i></span>
+
+                                <input id="txtLastNameA" name="txtLastNameA" type="text" class="form-control">
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    @* <div class="col-lg-5 col-md-12 col-sm-12">
+                    <div class="form-group mb-3">
+                    <label class="fw-bold">Telephone number :</label>
+                    <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    <input id="txtTel" name="txtTel" type="text" class="form-control">
+                    </div>
+                    <!-- /.input group -->
+                    </div>
+                    </div> *@
+                    <div class="col-lg-7 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">E-mail :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input id="txtEmailA" name="txtEmailA" type="text" class="form-control">
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Division :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-home"></i></span>
+                                <select class="form-select" id="selDivA" name="selDivA">
+                                </select>
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Department :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-home"></i></span>
+                                <select class="form-select" id="selDeptA" name="selDeptA">
+                                </select>
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Work center :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-home"></i></span>
+                                <select class="form-select" id="selWcA" name="selWcA">
+                                </select>
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12 col-sm-12">
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Brand :</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-tape"></i></span>
+                                <select class="form-select" id="selBrandA" name="selBrandA">
+                                    <option value="">--- Please select---</option>
+                                    <option value="J1">J1</option>
+                                    <option value="J2">J2</option>
+                                    <option value="J3">J3</option>
+                                    <option value="J4">J4</option>
+                                    <option value="M1">M1</option>
+                                    <option value="M2">M2</option>
+                                    <option value="GM">GM</option>
+                                    <option value="FM">FM</option>
+                                    <option value="PRESIDENT">PRESIDENT</option>
+                                    <option value="ADMIN">ADMIN</option>
+                                </select>
+                            </div>
+                            <!-- /.input group -->
+                        </div>
+                    </div>
+                </div>
+              
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button id="btnAdd" type="button" class="btn btn-primary" style="width:200px"><i class="fa fa-plus-square"></i> Create</button>
+            </div>
+        </div>
+    </div>
+</form>
+<script src="~/js/admin/member.js"></script>
